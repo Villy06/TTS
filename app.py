@@ -397,9 +397,13 @@ with gr.Blocks(title="Chatterbox TTS Enhanced", theme=gr.themes.Soft(), css=CUST
         outputs=[clone_components['current_voices_display']]
     )
 
-
 if __name__ == "__main__":
     demo.queue(
-        max_size=50,
+        max_size=10,
         default_concurrency_limit=1,
-    ).launch(inbrowser=True, show_error=True)
+    ).launch(
+        server_name="0.0.0.0",
+        share=True,
+        inbrowser=False,
+        show_error=True
+    )
